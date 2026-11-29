@@ -1,0 +1,30 @@
+add_library(cetus_markdown_codings STATIC TextFileEncoding.swift)
+set_target_properties(cetus_markdown_codings PROPERTIES
+    Swift_MODULE_NAME CetusCodings
+    XCODE_ATTRIBUTE_PRODUCT_MODULE_NAME CetusCodings
+)
+target_link_libraries(cetus_markdown_codings PUBLIC "-framework Foundation" "-framework CoreFoundation")
+if(CMAKE_GENERATOR STREQUAL "Xcode")
+    target_compile_options(cetus_markdown_codings INTERFACE
+        "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-I \"$<TARGET_FILE_DIR:cetus_markdown_codings>\">")
+elseif(CMAKE_GENERATOR MATCHES "Ninja")
+    if(CMAKE_OSX_ARCHITECTURES)
+        list(LENGTH CMAKE_OSX_ARCHITECTURES architecture_count)
+        if(architecture_count GREATER 1)
+            message(FATAL_ERROR "Use the Xcode preset to build multiple macOS architectures.")
+        endif()
+        set(swift_architecture "${CMAKE_OSX_ARCHITECTURES}")
+    else()
+        set(swift_architecture "${CMAKE_SYSTEM_PROCESSOR}")
+    endif()
+    set(swift_target "${swift_architecture}-apple-macosx${CMAKE_OSX_DEPLOYMENT_TARGET}")
+    target_compile_options(cetus_markdown_codings PUBLIC "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-target ${swift_target}>")
+    target_link_options(cetus_markdown_codings INTERFACE "SHELL:-target ${swift_target}")
+endif()
+
+if(BUILD_TESTING)
+    add_executable(markdown_encoding_tests tests/markdown_encoding_tests.swift)
+    target_compile_options(markdown_encoding_tests PRIVATE "$<$<COMPILE_LANGUAGE:Swift>:-parse-as-library>")
+    target_link_libraries(markdown_encoding_tests PRIVATE cetus_markdown_codings)
+    add_test(NAME markdown.encoding COMMAND markdown_encoding_tests)
+endif()

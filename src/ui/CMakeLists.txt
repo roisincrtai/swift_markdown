@@ -1,5 +1,5 @@
 set(app_sources
-    Application.swift MarkdownDocument.swift MarkdownDocumentController.swift MarkdownTextEncoding.swift
+    Application.swift MarkdownDocument.swift MarkdownDocumentController.swift
     Viewer.swift DirectoryBrowser.swift Preview.swift PreviewPage.swift SourceEditor.swift
     ../config/SessionState.swift ../config/SessionStore.swift
     ../pdf/MarkdownPDFExporter.swift ../pdf/PDFPage.swift ../pdf/PDFPagination.swift ../pdf/PDFDocumentWriter.swift
@@ -58,7 +58,7 @@ configure_file(Info.plist.in "${CMAKE_CURRENT_BINARY_DIR}/Info.plist" @ONLY)
 add_executable(CetusMarkdown MACOSX_BUNDLE ${app_sources} "${preview}" "${print_style}" "${license}" "${icon_svg}" "${compiled_icon}"
     ../bridge/markdown_bridge.cpp
 )
-target_link_libraries(CetusMarkdown PRIVATE cetus_markdown_core cetus_markdown_config
+target_link_libraries(CetusMarkdown PRIVATE cetus_markdown_core cetus_markdown_config cetus_markdown_codings
     "-framework AppKit" "-framework Foundation" "-framework SwiftUI" "-framework WebKit"
     "-framework UniformTypeIdentifiers" "-framework CoreGraphics"
 )
@@ -88,19 +88,11 @@ set_target_properties(CetusMarkdown PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${cetus_markdown_unsigned_dir}/MinSizeRel"
 )
 
+if(NOT CETUS_MARKDOWN_APP_STORE)
+    set_target_properties(CetusMarkdown PROPERTIES XCODE_ATTRIBUTE_ENABLE_HARDENED_RUNTIME YES)
+endif()
+
 if(CMAKE_GENERATOR MATCHES "Ninja")
-    if(CMAKE_OSX_ARCHITECTURES)
-        list(LENGTH CMAKE_OSX_ARCHITECTURES architecture_count)
-        if(architecture_count GREATER 1)
-            message(FATAL_ERROR "Use the Xcode preset to build multiple macOS architectures.")
-        endif()
-        set(swift_architecture "${CMAKE_OSX_ARCHITECTURES}")
-    else()
-        set(swift_architecture "${CMAKE_SYSTEM_PROCESSOR}")
-    endif()
-    set(swift_target "${swift_architecture}-apple-macosx${CMAKE_OSX_DEPLOYMENT_TARGET}")
-    target_compile_options(CetusMarkdown PRIVATE "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-target ${swift_target}>")
-    target_link_options(CetusMarkdown PRIVATE "SHELL:-target ${swift_target}")
     add_custom_command(TARGET CetusMarkdown POST_BUILD
         COMMAND "${CMAKE_COMMAND}" -E rm -f "$<TARGET_FILE_DIR:CetusMarkdown>/main.d"
         VERBATIM
@@ -129,11 +121,6 @@ add_custom_target(sign
 )
 
 if(BUILD_TESTING)
-    add_executable(markdown_encoding_tests MarkdownTextEncoding.swift tests/markdown_encoding_tests.swift)
-    target_link_libraries(markdown_encoding_tests PRIVATE "-framework Foundation" "-framework CoreFoundation")
-    set_target_properties(markdown_encoding_tests PROPERTIES XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED "NO")
-    add_test(NAME markdown.encoding COMMAND markdown_encoding_tests)
-
     add_executable(session_state_tests ../config/SessionState.swift ../config/tests/session_state_tests.swift)
     target_link_libraries(session_state_tests PRIVATE cetus_markdown_config c++ "-framework Foundation" "-framework CoreGraphics")
     set_target_properties(session_state_tests PROPERTIES

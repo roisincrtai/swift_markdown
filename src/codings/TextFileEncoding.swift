@@ -1,19 +1,19 @@
 import CoreFoundation
 import Foundation
 
-struct MarkdownTextEncoding {
+public struct TextFileEncoding {
     private let encoding: String.Encoding
     private var byteOrderMark = Data()
 
-    static let utf8 = MarkdownTextEncoding(encoding: .utf8)
+    public static let utf8 = TextFileEncoding(encoding: .utf8)
 
     // UTF-32LE shares its first two bytes with UTF-16LE.
-    private static let markedEncodings: [MarkdownTextEncoding] = [
-        MarkdownTextEncoding(encoding: .utf32LittleEndian, byteOrderMark: Data([0xFF, 0xFE, 0x00, 0x00])),
-        MarkdownTextEncoding(encoding: .utf32BigEndian, byteOrderMark: Data([0x00, 0x00, 0xFE, 0xFF])),
-        MarkdownTextEncoding(encoding: .utf8, byteOrderMark: Data([0xEF, 0xBB, 0xBF])),
-        MarkdownTextEncoding(encoding: .utf16LittleEndian, byteOrderMark: Data([0xFF, 0xFE])),
-        MarkdownTextEncoding(encoding: .utf16BigEndian, byteOrderMark: Data([0xFE, 0xFF])),
+    private static let markedEncodings: [TextFileEncoding] = [
+        TextFileEncoding(encoding: .utf32LittleEndian, byteOrderMark: Data([0xFF, 0xFE, 0x00, 0x00])),
+        TextFileEncoding(encoding: .utf32BigEndian, byteOrderMark: Data([0x00, 0x00, 0xFE, 0xFF])),
+        TextFileEncoding(encoding: .utf8, byteOrderMark: Data([0xEF, 0xBB, 0xBF])),
+        TextFileEncoding(encoding: .utf16LittleEndian, byteOrderMark: Data([0xFF, 0xFE])),
+        TextFileEncoding(encoding: .utf16BigEndian, byteOrderMark: Data([0xFE, 0xFF])),
     ]
 
     private static let wideUnicode: [String.Encoding] = [
@@ -28,7 +28,7 @@ struct MarkdownTextEncoding {
         .shiftJIS, .japaneseEUC, foundationEncoding(.EUC_KR), foundationEncoding(.dosKorean),
     ]
 
-    static func decode(_ data: Data) throws -> (text: String, format: MarkdownTextEncoding) {
+    public static func decode(_ data: Data) throws -> (text: String, format: TextFileEncoding) {
         if let format = markedEncodings.first(where: { data.starts(with: $0.byteOrderMark) }) {
             guard let text = String(data: data.dropFirst(format.byteOrderMark.count), encoding: format.encoding) else {
                 throw CocoaError(.fileReadInapplicableStringEncoding)
@@ -54,7 +54,7 @@ struct MarkdownTextEncoding {
         throw CocoaError(.fileReadInapplicableStringEncoding)
     }
 
-    func encode(_ text: String) -> Data {
+    public func encode(_ text: String) -> Data {
         if let data = text.data(using: encoding, allowLossyConversion: false) {
             return byteOrderMark + data
         }
@@ -65,7 +65,7 @@ struct MarkdownTextEncoding {
         String.Encoding(rawValue: CFStringConvertEncodingToNSStringEncoding(CFStringEncoding(encoding.rawValue)))
     }
 
-    private static func unmarkedUTF16(_ data: Data) -> (text: String, format: MarkdownTextEncoding)? {
+    private static func unmarkedUTF16(_ data: Data) -> (text: String, format: TextFileEncoding)? {
         guard data.count.isMultiple(of: 2) else { return nil }
         // ASCII characters in mixed text put their zero byte consistently on one side.
         var alignment = 0
@@ -75,11 +75,11 @@ struct MarkdownTextEncoding {
         guard alignment != 0 else { return nil }
         let encoding: String.Encoding = alignment > 0 ? .utf16LittleEndian : .utf16BigEndian
         guard let text = String(data: data, encoding: encoding), !text.contains("\u{0}") else { return nil }
-        return (text, MarkdownTextEncoding(encoding: encoding))
+        return (text, TextFileEncoding(encoding: encoding))
     }
 
     private static func detect(_ data: Data, suggestions: [String.Encoding], restricted: Bool = false)
-        -> (text: String, format: MarkdownTextEncoding)? {
+        -> (text: String, format: TextFileEncoding)? {
         let options: [StringEncodingDetectionOptionsKey: Any] = [
             .allowLossyKey: false,
             .suggestedEncodingsKey: suggestions.map(\.rawValue),
@@ -90,6 +90,6 @@ struct MarkdownTextEncoding {
         let encoding = NSString.stringEncoding(for: data, encodingOptions: options, convertedString: &decoded,
                                                usedLossyConversion: &usedLossyConversion)
         guard encoding != 0, !usedLossyConversion.boolValue, let decoded else { return nil }
-        return (decoded as String, MarkdownTextEncoding(encoding: String.Encoding(rawValue: encoding)))
+        return (decoded as String, TextFileEncoding(encoding: String.Encoding(rawValue: encoding)))
     }
 }

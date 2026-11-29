@@ -1,4 +1,5 @@
 import AppKit
+import CetusCodings
 import Combine
 import MarkdownBridge
 
@@ -97,7 +98,7 @@ final class DocumentModel: ObservableObject {
 @objc(MarkdownDocument)
 final class MarkdownDocument: NSDocument {
     let model = DocumentModel()
-    private var textEncoding = MarkdownTextEncoding.utf8
+    private var textEncoding = TextFileEncoding.utf8
     private var access: FileAccess?
     private var inheritedAccess: FileAccess?
     private(set) var viewState = DocumentViewState()
@@ -162,7 +163,7 @@ final class MarkdownDocument: NSDocument {
     override class var autosavesInPlace: Bool { true }
 
     override func read(from data: Data, ofType typeName: String) throws {
-        let (text, format) = try MarkdownTextEncoding.decode(data)
+        let (text, format) = try TextFileEncoding.decode(data)
         textEncoding = format
         model.objectWillChange.send()
         model.source = text

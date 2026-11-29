@@ -1,3 +1,4 @@
+import CetusCodings
 import CoreFoundation
 import Foundation
 
@@ -44,13 +45,13 @@ struct MarkdownEncodingTests {
 
         let french = "# Un café\n\nVoici un exemple français avec des caractères accentués et des guillemets « typographiques »."
         try verifyRoundTrip(french, using: .windowsCP1252)
-        let latin = try MarkdownTextEncoding.decode(french.data(using: .windowsCP1252)!)
+        let latin = try TextFileEncoding.decode(french.data(using: .windowsCP1252)!)
         let edited = latin.text + " 🧪"
         precondition(latin.format.encode(edited) == Data(edited.utf8))
 
         let malformed = Data([0xEF, 0xBB, 0xBF, 0xFF])
         do {
-            _ = try MarkdownTextEncoding.decode(malformed)
+            _ = try TextFileEncoding.decode(malformed)
             preconditionFailure("Malformed UTF-8 with a byte-order mark must fail.")
         } catch CocoaError.fileReadInapplicableStringEncoding {
             // The mark identifies UTF-8, so this input cannot be decoded as legacy text.
@@ -64,7 +65,7 @@ struct MarkdownEncodingTests {
     private static func verifyRoundTrip(_ text: String, using encoding: String.Encoding,
                                         mark: [UInt8] = []) throws {
         let bytes = Data(mark) + text.data(using: encoding, allowLossyConversion: false)!
-        let decoded = try MarkdownTextEncoding.decode(bytes)
+        let decoded = try TextFileEncoding.decode(bytes)
         precondition(decoded.text == text, "Incorrectly detected \(encoding).")
         precondition(decoded.format.encode(decoded.text) == bytes, "Altered bytes for \(encoding).")
     }
