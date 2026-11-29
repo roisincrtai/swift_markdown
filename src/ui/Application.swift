@@ -1,7 +1,10 @@
 import AppKit
 
 @main
-struct SwiftMarkdownApp {
+struct CetusMarkdownApp {
+    static let displayName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+        ?? ProcessInfo.processInfo.processName
+
     static func main() {
         let application = NSApplication.shared
         let documents = MarkdownDocumentController()
@@ -83,14 +86,15 @@ private enum ApplicationMenus {
             menu.addItem(item)
         }
 
-        let app = submenu("Swift Markdown")
-        add(app, "About Swift Markdown", "orderFrontStandardAboutPanel:")
+        let appName = CetusMarkdownApp.displayName
+        let app = submenu(appName)
+        add(app, "About \(appName)", "orderFrontStandardAboutPanel:")
         app.addItem(.separator())
-        add(app, "Hide Swift Markdown", "hide:", "h")
+        add(app, "Hide \(appName)", "hide:", "h")
         add(app, "Hide Others", "hideOtherApplications:", "h", modifiers: [.command, .option])
         add(app, "Show All", "unhideAllApplications:")
         app.addItem(.separator())
-        add(app, "Quit Swift Markdown", "terminate:", "q")
+        add(app, "Quit \(appName)", "terminate:", "q")
 
         let file = submenu("File")
         add(file, "New", "newDocument:", "n")

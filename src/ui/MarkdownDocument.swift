@@ -15,7 +15,7 @@ struct RenderedDocument: Equatable {
 }
 
 private final class RenderWorker {
-    private let queue = DispatchQueue(label: "org.swiftmarkdown.renderer", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.cetuslab.cetusmarkdown.renderer", qos: .userInitiated)
     private let lock = NSLock()
     private let renderer: OpaquePointer?
     private var generation = 0
@@ -97,8 +97,7 @@ final class DocumentModel: ObservableObject {
 @objc(MarkdownDocument)
 final class MarkdownDocument: NSDocument {
     let model = DocumentModel()
-    private var encoding = String.Encoding.utf8
-    private var byteOrderMark = Data()
+    private var textEncoding = MarkdownTextEncoding.utf8
     private var access: FileAccess?
     private var inheritedAccess: FileAccess?
     private(set) var viewState = DocumentViewState()
@@ -163,26 +162,14 @@ final class MarkdownDocument: NSDocument {
     override class var autosavesInPlace: Bool { true }
 
     override func read(from data: Data, ofType typeName: String) throws {
-        let encodings: [([UInt8], String.Encoding)] = [
-            ([0xEF, 0xBB, 0xBF], .utf8), ([0xFF, 0xFE], .utf16LittleEndian), ([0xFE, 0xFF], .utf16BigEndian)
-        ]
-        let identified = encodings.first { data.starts(with: $0.0) }
-        let newEncoding = identified?.1 ?? .utf8
-        let prefix = Data(identified?.0 ?? [])
-        guard let text = String(data: data.dropFirst(prefix.count), encoding: newEncoding) else {
-            throw CocoaError(.fileReadInapplicableStringEncoding)
-        }
-        encoding = newEncoding
-        byteOrderMark = prefix
+        let (text, format) = try MarkdownTextEncoding.decode(data)
+        textEncoding = format
         model.objectWillChange.send()
         model.source = text
     }
 
     override func data(ofType typeName: String) throws -> Data {
-        guard let data = model.source.data(using: encoding) else {
-            throw CocoaError(.fileWriteInapplicableStringEncoding)
-        }
-        return byteOrderMark + data
+        textEncoding.encode(model.source)
     }
 
     override func makeWindowControllers() {
@@ -197,7 +184,7 @@ final class MarkdownDocument: NSDocument {
 
     func loadExample() {
         model.source = #"""
-        # Swift Markdown
+        # \#(CetusMarkdownApp.displayName)
 
         Choose a section in the outline to jump to it, or press **⌥⌘E** to edit the Markdown source.
 

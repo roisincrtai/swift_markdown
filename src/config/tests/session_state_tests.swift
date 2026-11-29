@@ -22,5 +22,21 @@ struct SessionStateTests {
         }
         let defaults = try SessionYAML.decode(Data("{}".utf8))
         precondition(defaults == UserSessionState())
+
+        let home = URL(fileURLWithPath: "/tmp/User", isDirectory: true)
+        let container = URL(fileURLWithPath: "/tmp/Container/Data", isDirectory: true)
+        let support = container.appendingPathComponent("Library/Application Support", isDirectory: true)
+        let storeLocations = SessionStorage.locations(appStore: true, realHome: home,
+                                                      containerHome: container, applicationSupport: support)
+        precondition(storeLocations.map(\.path) == ["/tmp/Container/Data/Library/Application Support/cetus_markdown/config_user.yaml"])
+        let directLocations = SessionStorage.locations(appStore: false, realHome: home,
+                                                       containerHome: container, applicationSupport: support)
+        precondition(directLocations.map(\.path) == [
+            "/tmp/User/.config/cetus_markdown/config_user.yaml",
+            "/tmp/Container/Data/.config/cetus_markdown/config_user.yaml",
+        ])
+        let noContainer = SessionStorage.locations(appStore: false, realHome: home,
+                                                   containerHome: home, applicationSupport: support)
+        precondition(noContainer.count == 1)
     }
 }

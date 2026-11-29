@@ -56,15 +56,17 @@ final class SessionStore: ObservableObject {
     @Published private(set) var recentFiles: [FileReference]
     @Published private(set) var directory: FileReference
     private(set) var state: UserSessionState
-    private(set) var directoryAccess: FileAccess
+    @Published private(set) var directoryAccess: FileAccess?
     private let writer: SessionWriter
     private var scheduledWrite: DispatchWorkItem?
 
     private init() {
-        let relative = ".config/swift_markdown/config_user.yaml"
-        let primary = Self.realHome.appendingPathComponent(relative)
-        let container = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true).appendingPathComponent(relative)
-        var locations = primary == container ? [primary] : [primary, container]
+        let appStore = Bundle.main.object(forInfoDictionaryKey: "CetusMarkdownAppStoreBuild") as? Bool == true
+        var locations = SessionStorage.locations(
+            appStore: appStore,
+            realHome: Self.realHome,
+            containerHome: URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true),
+            applicationSupport: .applicationSupportDirectory)
         state = UserSessionState()
         for candidate in locations {
             guard let data = try? Data(contentsOf: candidate) else { continue }
@@ -77,8 +79,12 @@ final class SessionStore: ObservableObject {
             locations.removeAll { $0 == candidate }
         }
         let selected = state.directory ?? FileReference(Self.realHome.appendingPathComponent("Documents", isDirectory: true))
-        let access = FileAccess(selected)
-        directory = FileReference(access.url, bookmark: selected.bookmark)
+        var access: FileAccess?
+        if !appStore || selected.bookmark != nil {
+            let restored = FileAccess(selected)
+            if !appStore || restored.isScoped { access = restored }
+        }
+        directory = FileReference(access?.url ?? selected.url, bookmark: selected.bookmark)
         directoryAccess = access
         recentFiles = state.recentFiles.filter { $0.path.hasPrefix("/") }
         writer = SessionWriter(locations: locations)
@@ -142,8 +148,8 @@ final class SessionStore: ObservableObject {
 }
 
 private final class SessionWriter {
-    static let logger = Logger(subsystem: "org.swiftmarkdown.viewer", category: "session")
-    let queue = DispatchQueue(label: "org.swiftmarkdown.session", qos: .utility)
+    static let logger = Logger(subsystem: "com.cetuslab.cetusmarkdown", category: "session")
+    let queue = DispatchQueue(label: "com.cetuslab.cetusmarkdown.session", qos: .utility)
     private let locations: [URL]
 
     init(locations: [URL]) { self.locations = locations }

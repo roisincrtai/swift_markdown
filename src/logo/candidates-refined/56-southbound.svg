@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">Southbound</title>
+<defs><linearGradient id="cetus-56" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e0d8b5"/><stop offset="1" stop-color="#b5a782"/></linearGradient></defs>
+<rect x="17" y="17" width="222" height="222" rx="50" fill="url(#cetus-56)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="18" y="18" width="220" height="220" rx="49" fill="none" stroke="#fff6d9" stroke-width="2" opacity="0.3"/>
+<g transform="translate(54 88) scale(1.2)"><path d="M0 53V0l35 35L70 0v53" fill="none" stroke="#2d5053" stroke-width="11" stroke-linecap="square" stroke-linejoin="round" opacity="1"/></g><path d="M155 81c16 1 26 7 33 16 8-10 18-15 31-16-2 14-12 24-24 28v31h18l-25 29-25-29h18v-31c-12-4-23-14-26-28Z" fill="#a96845" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M52 171h91m-91 15h148" fill="none" stroke="#7a7459" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><circle cx="80" cy="68" r="3.4" fill="#a96845" stroke="none" stroke-width="0" opacity="1"/><circle cx="114" cy="56" r="3.4" fill="#a96845" stroke="none" stroke-width="0" opacity="1"/><path d="M80 68 114 56 134 65" fill="none" stroke="#a96845" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+</svg>

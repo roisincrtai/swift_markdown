@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Orbit Whale</title>
+  <defs><linearGradient id="sky-16" x2="78%" y2="100%"><stop stop-color="#313263"/><stop offset="1" stop-color="#151733"/></linearGradient></defs>
+  <rect x="17" y="17" width="222" height="222" rx="51" fill="url(#sky-16)"/>
+  <rect x="18" y="18" width="220" height="220" rx="50" fill="none" stroke="white" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M48 163C37 139 69 106 112 88C157 69 199 75 208 94C218 118 185 150 144 168C99 187 57 185 48 163Z" fill="none" stroke="#b2c0ff" opacity=".65" stroke-width="3"/><path d="M68 130c10-26 38-37 61-23 16 9 29 19 48 6 2-8 8-11 20-13-3 18-20 34-43 43-32 10-59 6-86-13Z" fill="#fff6fd" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><circle cx="86" cy="125" r="3.4" fill="#25254a" opacity="1"/><path d="M170 62l3.36 10.64 10.64 3.36 -10.64 3.36 -3.36 10.64 -3.36 -10.64 -10.64 -3.36 10.64 -3.36Z" fill="#b2c0ff"/><path d="M65 154l2.4 7.6 7.6 2.4 -7.6 2.4 -2.4 7.6 -2.4 -7.6 -7.6 -2.4 7.6 -2.4Z" fill="#b2c0ff"/><circle cx="86" cy="77" r="2" fill="#fff6fd" opacity="0.52"/><circle cx="187" cy="161" r="2" fill="#fff6fd" opacity="0.52"/><circle cx="139" cy="181" r="2" fill="#fff6fd" opacity="0.52"/><circle cx="109" cy="53" r="2" fill="#fff6fd" opacity="0.52"/>
+</svg>

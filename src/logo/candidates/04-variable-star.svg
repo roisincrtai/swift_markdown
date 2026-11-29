@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Variable Star</title>
+  <defs><linearGradient id="sky-4" x2="78%" y2="100%"><stop stop-color="#3f235b"/><stop offset="1" stop-color="#1c1026"/></linearGradient></defs>
+  <rect x="17" y="17" width="222" height="222" rx="51" fill="url(#sky-4)"/>
+  <rect x="18" y="18" width="220" height="220" rx="50" fill="none" stroke="white" stroke-opacity=".2" stroke-width="2"/>
+  <ellipse cx="128" cy="128" rx="56" ry="56" fill="none" stroke="#ffb176" opacity="0.52" stroke-width="2"/><ellipse cx="128" cy="128" rx="79" ry="79" fill="none" stroke="#ffb176" opacity="0.27" stroke-width="2"/><path d="M55 151c32-44 49-40 73-23s49 22 72-21" fill="none" stroke="#ffb176" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.84"/><path d="M128 96l7.68 24.32 24.32 7.68 -24.32 7.68 -7.68 24.32 -7.68 -24.32 -24.32 -7.68 24.32 -7.68Z" fill="#ffedf7"/><path d="M62 136l1.92 6.08 6.08 1.92 -6.08 1.92 -1.92 6.08 -1.92 -6.08 -6.08 -1.92 6.08 -1.92Z" fill="#ffb176"/><path d="M196 104l1.92 6.08 6.08 1.92 -6.08 1.92 -1.92 6.08 -1.92 -6.08 -6.08 -1.92 6.08 -1.92Z" fill="#ffb176"/><circle cx="89" cy="74" r="3" fill="#ffedf7" opacity="0.52"/><circle cx="172" cy="72" r="2" fill="#ffedf7" opacity="0.52"/><circle cx="165" cy="181" r="3" fill="#ffedf7" opacity="0.52"/><circle cx="76" cy="175" r="2" fill="#ffedf7" opacity="0.52"/>
+</svg>

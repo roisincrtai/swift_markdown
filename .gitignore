@@ -5,3 +5,8 @@ references
 reference
 /com.apple.DeveloperTools/
 config_user.yaml
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile

@@ -4,7 +4,7 @@ set -euo pipefail
 output=$1
 deployment_target=$2
 catalog=$3
-work=$(/usr/bin/mktemp -d /tmp/swift-markdown-icon.XXXXXXXX)
+work=$(/usr/bin/mktemp -d /tmp/cetus-markdown-icon.XXXXXXXX)
 trap 'rm -rf -- "$work"' EXIT
 mkdir -p "$output"
 cd "$work"

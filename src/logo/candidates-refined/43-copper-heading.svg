@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">Copper Heading</title>
+<defs><linearGradient id="cetus-43" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#9e5941"/><stop offset="1" stop-color="#653526"/></linearGradient></defs>
+<rect x="17" y="17" width="222" height="222" rx="50" fill="url(#cetus-43)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="18" y="18" width="220" height="220" rx="49" fill="none" stroke="#fff6d9" stroke-width="2" opacity="0.3"/>
+<g transform="translate(68 59) scale(2.1)"><path d="M22 3 12 51m34-48L36 51M8 20h45M4 35h45" fill="none" stroke="#f2d9ac" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="round" opacity="1"/></g><path d="M62 168c41 12 90 13 133-13-8 20-29 36-62 40-33 3-56-9-71-27Z" fill="#e4af79" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><g transform="translate(149 143) scale(0.34)"><path d="M0 4C33 0 58 12 80 32 101 12 127 0 160 4c-11 25-35 35-57 41C91 48 85 56 80 69c-5-13-11-21-23-24C35 39 11 29 0 4Z" fill="#e4af79" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/></g><path d="M56 163h113" fill="none" stroke="#ecc394" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+</svg>

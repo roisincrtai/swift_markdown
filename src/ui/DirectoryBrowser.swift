@@ -32,17 +32,17 @@ struct DirectoryRow: Identifiable {
 final class DirectoryBrowser: ObservableObject {
     @Published private(set) var rows: [DirectoryRow] = []
     @Published private(set) var expanded: Set<URL> = []
-    @Published private(set) var rootStatus: RootStatus = .loading
+    @Published private(set) var rootStatus: RootStatus = .inaccessible
 
     enum RootStatus { case loading, empty, loaded, inaccessible }
 
-    private let queue = DispatchQueue(label: "org.swiftmarkdown.directory", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.cetuslab.cetusmarkdown.directory", qos: .userInitiated)
     private var access: FileAccess?
     private var contents: [URL: [DirectoryEntry]] = [:]
     private var pending: Set<URL> = []
     private var generation = 0
 
-    func setRoot(_ root: FileAccess) {
+    func setRoot(_ root: FileAccess?) {
         guard access !== root else { return }
         access = root
         generation += 1
@@ -50,6 +50,10 @@ final class DirectoryBrowser: ObservableObject {
         pending = []
         expanded = []
         rows = []
+        guard let root else {
+            rootStatus = .inaccessible
+            return
+        }
         rootStatus = .loading
         load(root.url)
     }
@@ -181,8 +185,7 @@ struct DirectorySidebar: View {
             }
             Spacer(minLength: 0)
         }
-        .onAppear { browser.setRoot(session.directoryAccess) }
-        .onChange(of: session.directory) { _, _ in browser.setRoot(session.directoryAccess) }
+        .onReceive(session.$directoryAccess) { browser.setRoot($0) }
     }
 
     private func chooseFolder() {

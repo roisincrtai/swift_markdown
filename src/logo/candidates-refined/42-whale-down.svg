@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">Whale Down</title>
+<defs><linearGradient id="cetus-42" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#edd2a0"/><stop offset="1" stop-color="#c79659"/></linearGradient></defs>
+<rect x="17" y="17" width="222" height="222" rx="50" fill="url(#cetus-42)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="18" y="18" width="220" height="220" rx="49" fill="none" stroke="#fff6d9" stroke-width="2" opacity="0.3"/>
+<path d="M49 98c26-20 60-20 85-1 23 17 36 14 48-1-11-1-18-6-24-15 15-3 26 0 35 8 9-10 19-13 29-11-3 24-18 42-46 54-43 19-90 19-127-10Z" fill="#233e45" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M170 125v33h-16l25 24 25-24h-16v-34Z" fill="#233e45" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><g transform="translate(70 107) scale(0.66)"><path d="M0 53V0l35 35L70 0v53" fill="none" stroke="#f3dcb0" stroke-width="9" stroke-linecap="square" stroke-linejoin="round" opacity="1"/></g><path d="M61 180h70" fill="none" stroke="#6f5b47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M61 191h51" fill="none" stroke="#6f5b47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+</svg>

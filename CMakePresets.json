@@ -11,6 +11,13 @@
     },
     {"name": "default", "inherits": "macos"},
     {
+      "name": "macos-app-store",
+      "displayName": "Mac App Store (Xcode)",
+      "inherits": "macos",
+      "binaryDir": "${sourceDir}/build/artifacts/app-store",
+      "cacheVariables": {"CETUS_MARKDOWN_APP_STORE": "ON"}
+    },
+    {
       "name": "macos-ninja",
       "displayName": "macOS (Ninja)",
       "generator": "Ninja",
@@ -25,18 +32,20 @@
       "name": "core",
       "displayName": "Portable C++ libraries and tests",
       "binaryDir": "${sourceDir}/build/core",
-      "cacheVariables": {"SWIFT_MARKDOWN_BUILD_APP": "OFF", "CMAKE_BUILD_TYPE": "Release"}
+      "cacheVariables": {"CETUS_MARKDOWN_BUILD_APP": "OFF", "CMAKE_BUILD_TYPE": "Release"}
     }
   ],
   "buildPresets": [
     {"name": "macos", "configurePreset": "macos", "configuration": "Release"},
     {"name": "default", "configurePreset": "default", "configuration": "Release"},
     {"name": "macos-debug", "configurePreset": "macos", "configuration": "Debug"},
+    {"name": "macos-app-store", "configurePreset": "macos-app-store", "configuration": "Release"},
     {"name": "macos-ninja", "configurePreset": "macos-ninja"},
     {"name": "core", "configurePreset": "core"}
   ],
   "testPresets": [
     {"name": "macos", "configurePreset": "macos", "configuration": "Release", "output": {"outputOnFailure": true}},
+    {"name": "macos-app-store", "configurePreset": "macos-app-store", "configuration": "Release", "output": {"outputOnFailure": true}},
     {"name": "macos-ninja", "configurePreset": "macos-ninja", "output": {"outputOnFailure": true}},
     {"name": "core", "configurePreset": "core", "output": {"outputOnFailure": true}}
   ]

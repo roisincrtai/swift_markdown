@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Whale Mark</title>
+  <defs><linearGradient id="sky-5" x2="78%" y2="100%"><stop stop-color="#1b6d78"/><stop offset="1" stop-color="#123452"/></linearGradient></defs>
+  <rect x="17" y="17" width="222" height="222" rx="51" fill="url(#sky-5)"/>
+  <rect x="18" y="18" width="220" height="220" rx="50" fill="none" stroke="white" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M53 143c13-36 47-48 78-37 18 7 25 21 45 18 10-2 16-9 18-18-12 1-23-5-25-15 13-2 23 2 29 10 6-10 15-14 24-13 0 18-12 36-29 46-17 12-40 21-72 20-25 0-50-3-68-11Z" fill="#f7ffff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><circle cx="79" cy="134" r="4" fill="#186070" opacity="1"/><path d="M105 148c19 17 42 14 55-3" fill="none" stroke="#a7f1e3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M93 64l3.5999999999999996 11.4 11.4 3.5999999999999996 -11.4 3.5999999999999996 -3.5999999999999996 11.4 -3.5999999999999996 -11.4 -11.4 -3.5999999999999996 11.4 -3.5999999999999996Z" fill="#a7f1e3"/><circle cx="56" cy="102" r="2" fill="#f7ffff" opacity="0.52"/><circle cx="133" cy="67" r="2" fill="#f7ffff" opacity="0.52"/><circle cx="155" cy="83" r="2.5" fill="#f7ffff" opacity="0.52"/>
+</svg>

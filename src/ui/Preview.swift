@@ -251,7 +251,7 @@ struct WebPreview: NSViewRepresentable {
 final class LocalImages: NSObject, WKURLSchemeHandler {
     var root: URL?
     private var active: Set<ObjectIdentifier> = []
-    private let readQueue = DispatchQueue(label: "org.swiftmarkdown.local-images", qos: .userInitiated)
+    private let readQueue = DispatchQueue(label: "com.cetuslab.cetusmarkdown.local-images", qos: .userInitiated)
 
     func localURL(for url: URL) -> URL? {
         guard url.host == "document", let root else { return nil }

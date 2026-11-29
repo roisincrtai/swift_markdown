@@ -1,5 +1,5 @@
-#ifndef SWIFT_MARKDOWN_BRIDGE_H
-#define SWIFT_MARKDOWN_BRIDGE_H
+#ifndef CETUS_MARKDOWN_BRIDGE_H
+#define CETUS_MARKDOWN_BRIDGE_H
 
 #include <stddef.h>
 

@@ -4,7 +4,7 @@ set -euo pipefail
 script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
 root=$(cd "$script_dir/../../.." && pwd)
 source_icon=${1:-"$root/src/logo/logo.svg"}
-output=${2:-"$root/build/generated/SwiftMarkdown.icns"}
+output=${2:-"$root/build/generated/Cetus Markdown.icns"}
 if [[ $# -gt 2 || ! -f "$source_icon" ]]; then
     echo "Usage: $0 <square SVG or PNG> [output.icns]" >&2
     exit 2
@@ -33,15 +33,15 @@ if [[ ! "$width" =~ ^[0-9]+$ || "$width" != "$height" ]]; then
     exit 2
 fi
 
-iconset="$work/SwiftMarkdown.iconset"
+iconset="$work/CetusMarkdown.iconset"
 mkdir "$iconset"
 for size in 16 32 128 256 512; do
     /usr/bin/sips -z "$size" "$size" "$png" --out "$iconset/icon_${size}x${size}.png" >/dev/null
     /usr/bin/sips -z "$((size*2))" "$((size*2))" "$png" --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
 done
-if ! /usr/bin/iconutil -c icns "$iconset" -o "$work/SwiftMarkdown.icns" 2>"$work/iconutil.log"; then
+if ! /usr/bin/iconutil -c icns "$iconset" -o "$work/CetusMarkdown.icns" 2>"$work/iconutil.log"; then
     /usr/bin/swift -module-cache-path "$root/build/swift-module-cache" "$script_dir/pack_iconset.swift" \
-        "$iconset" "$work/SwiftMarkdown.icns"
+        "$iconset" "$work/CetusMarkdown.icns"
 fi
-mv -f -- "$work/SwiftMarkdown.icns" "$output"
+mv -f -- "$work/CetusMarkdown.icns" "$output"
 printf '%s\n' "$output"

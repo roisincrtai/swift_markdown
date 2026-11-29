@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">Bronze Seal</title>
+<defs><linearGradient id="cetus-54" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#4f4135"/><stop offset="1" stop-color="#2e2a27"/></linearGradient></defs>
+<rect x="17" y="17" width="222" height="222" rx="50" fill="url(#cetus-54)" stroke="none" stroke-width="0" opacity="1"/>
+<rect x="18" y="18" width="220" height="220" rx="49" fill="none" stroke="#fff6d9" stroke-width="2" opacity="0.3"/>
+<circle cx="128" cy="128" r="78" fill="#d3a76d" stroke="#efcc8f" stroke-width="3" opacity="1"/><circle cx="128" cy="128" r="68" fill="#283b3a" stroke="#906f4d" stroke-width="2" opacity="1"/><g transform="translate(70 83) scale(0.72)"><path d="M0 4C33 0 58 12 80 32 101 12 127 0 160 4c-11 25-35 35-57 41C91 48 85 56 80 69c-5-13-11-21-23-24C35 39 11 29 0 4Z" fill="#e4bc79" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/></g><path d="M91 149h74m-63 10h52" fill="none" stroke="#9e8761" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><g transform="translate(109 165) scale(0.65)"><path d="M22 3 12 51m34-48L36 51M8 20h45M4 35h45" fill="none" stroke="#ebcb8e" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round" opacity="1"/></g><path d="M54 128h12m124 0h12" fill="none" stroke="#ecce96" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+</svg>

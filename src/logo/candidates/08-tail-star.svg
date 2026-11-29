@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Tail Star</title>
+  <defs><linearGradient id="sky-8" x2="78%" y2="100%"><stop stop-color="#58406a"/><stop offset="1" stop-color="#201931"/></linearGradient></defs>
+  <rect x="17" y="17" width="222" height="222" rx="51" fill="url(#sky-8)"/>
+  <rect x="18" y="18" width="220" height="220" rx="50" fill="none" stroke="white" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M128 175c-2-27-11-42-28-48-18-6-38-17-47-40 28-1 50 6 75 27 25-21 47-28 75-27-9 23-29 34-47 40-17 6-26 21-28 48Z" fill="#fff3e8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="1"/><path d="M128 53l4.56 14.440000000000001 14.440000000000001 4.56 -14.440000000000001 4.56 -4.56 14.440000000000001 -4.56 -14.440000000000001 -14.440000000000001 -4.56 14.440000000000001 -4.56Z" fill="#ffbd9d"/><path d="M85 171c16-6 27-1 43 9 16-10 27-15 43-9" fill="none" stroke="#ffbd9d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/><circle cx="65" cy="125" r="2" fill="#fff3e8" opacity="0.52"/><circle cx="188" cy="131" r="2" fill="#fff3e8" opacity="0.52"/><circle cx="89" cy="68" r="2" fill="#fff3e8" opacity="0.52"/><circle cx="169" cy="66" r="2.5" fill="#fff3e8" opacity="0.52"/>
+</svg>

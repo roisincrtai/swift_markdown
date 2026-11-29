@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Diphda</title>
+  <defs><linearGradient id="sky-2" x2="78%" y2="100%"><stop stop-color="#233b55"/><stop offset="1" stop-color="#091723"/></linearGradient></defs>
+  <rect x="17" y="17" width="222" height="222" rx="51" fill="url(#sky-2)"/>
+  <rect x="18" y="18" width="220" height="220" rx="50" fill="none" stroke="white" stroke-opacity=".2" stroke-width="2"/>
+  <ellipse cx="106" cy="141" rx="53" ry="53" fill="none" stroke="#ffa65c" opacity="0.36" stroke-width="2"/><ellipse cx="106" cy="141" rx="75" ry="75" fill="none" stroke="#ffa65c" opacity="0.22" stroke-width="2"/><path d="M51 165 106 141 135 118 173 121 199 87" fill="none" stroke="#ffa65c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"/><path d="M106 107l8.16 25.84 25.84 8.16 -25.84 8.16 -8.16 25.84 -8.16 -25.84 -25.84 -8.16 25.84 -8.16Z" fill="#fff7dc"/><circle cx="106" cy="141" r="5" fill="#ffa65c" opacity="1"/><circle cx="135" cy="118" r="4" fill="#fff7dc" opacity="1"/><circle cx="173" cy="121" r="4" fill="#fff7dc" opacity="1"/><path d="M199 78l2.16 6.84 6.84 2.16 -6.84 2.16 -2.16 6.84 -2.16 -6.84 -6.84 -2.16 6.84 -2.16Z" fill="#ffa65c"/><circle cx="64" cy="86" r="2" fill="#fff7dc" opacity="0.52"/><circle cx="109" cy="66" r="2" fill="#fff7dc" opacity="0.52"/><circle cx="160" cy="183" r="2.7" fill="#fff7dc" opacity="0.52"/><circle cx="201" cy="152" r="2" fill="#fff7dc" opacity="0.52"/>
+</svg>

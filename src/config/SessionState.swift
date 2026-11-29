@@ -81,6 +81,19 @@ struct UserSessionState: Codable, Equatable {
     }
 }
 
+enum SessionStorage {
+    static func locations(appStore: Bool, realHome: URL, containerHome: URL, applicationSupport: URL) -> [URL] {
+        if appStore {
+            return [applicationSupport.appendingPathComponent("cetus_markdown", isDirectory: true)
+                .appendingPathComponent("config_user.yaml")]
+        }
+        let relative = ".config/cetus_markdown/config_user.yaml"
+        let primary = realHome.appendingPathComponent(relative)
+        let container = containerHome.appendingPathComponent(relative)
+        return primary == container ? [primary] : [primary, container]
+    }
+}
+
 enum SessionYAML {
     static func decode(_ data: Data) throws -> UserSessionState {
         guard !data.isEmpty, let json = data.withUnsafeBytes({ bytes in
@@ -96,7 +109,7 @@ enum SessionYAML {
         let encoder = JSONEncoder()
         encoder.keyEncodingStrategy = .convertToSnakeCase
         let object = try JSONSerialization.jsonObject(with: encoder.encode(state))
-        var lines = ["# Swift Markdown session", "---"]
+        var lines = ["---"]
         try yaml(object, indent: "", into: &lines)
         return Data((lines.joined(separator: "\n") + "\n").utf8)
     }

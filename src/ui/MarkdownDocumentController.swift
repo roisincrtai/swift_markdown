@@ -15,7 +15,7 @@ final class MarkdownDocumentController: NSDocumentController {
                       completion: ((NSDocument?, Bool, (any Error)?) -> Void)?) {
         let session = SessionStore.shared
         let browser = session.directoryAccess
-        let inherited = browser.contains(access.url) ? browser : nil
+        let inherited = browser.flatMap { $0.contains(access.url) ? $0 : nil }
         super.openDocument(withContentsOf: access.url, display: display) { document, alreadyOpen, error in
             if let document = document as? MarkdownDocument {
                 let reference = access.reference()
