@@ -5,11 +5,14 @@ umask 077
 
 usage() {
     cat <<'EOF'
-Usage: distribute.sh [--method direct|appstore] [--package-only]
+Usage: distribute.sh [notary-profile]
+       distribute.sh --method direct [notary-profile]
+       distribute.sh [--method appstore] [--package-only]
        distribute.sh [--method appstore] --validate-only package.pkg
 
 With no arguments, the script runs both distribution methods.
-The direct method exports a Developer ID–signed app in a ZIP under build/dist/direct.
+The direct method exports a signed, notarized app in a ZIP under build/dist/direct.
+It uses the swift-markdown-notary Keychain profile unless another profile is supplied.
 The appstore method exports an installer package under build/dist/app-connect.
 The script validates App Store packages when all three API key settings are supplied.
 
@@ -35,6 +38,7 @@ fail() {
 mode=auto
 package=
 method=
+notary_profile=swift-markdown-notary
 if [[ ${1:-} == --method ]]; then
     case "${2:-}" in
         direct|appstore) method=$2; shift 2 ;;
@@ -57,7 +61,11 @@ case "${1:-}" in
         [[ "$2" == *.pkg && -f "$2" ]] || fail "Provide an existing installer package."
         package=$(cd -- "$(dirname -- "$2")" && pwd -P)/$(basename -- "$2")
         ;;
-    *) usage >&2; exit 2 ;;
+    -*) usage >&2; exit 2 ;;
+    *)
+        [[ $# == 1 && "$method" != appstore ]] || { usage >&2; exit 2; }
+        notary_profile=$1
+        ;;
 esac
 method=${method:-both}
 
@@ -65,7 +73,7 @@ root=$(cd -- "$(dirname -- "$0")/../../.." && pwd -P)
 if [[ "$method" == both ]]; then
     status=0
     printf 'Direct distribution\n'
-    "$root/src/scripts/macos/distribute.sh" --method direct || status=1
+    "$root/src/scripts/macos/distribute.sh" --method direct "$notary_profile" || status=1
     printf '\nMac App Store distribution\n'
     "$root/src/scripts/macos/distribute.sh" --method appstore || status=1
     exit "$status"
@@ -182,6 +190,22 @@ if [[ "$method" == direct ]]; then
         fail "Could not inspect the exported code signature."
     [[ "$signature" == *'Authority=Developer ID Application:'* ]] ||
         fail "The exported application does not have a Developer ID Application signature."
+
+    submission="$work/export/notarization.zip"
+    response="$work/logs/Notarize.plist"
+    run ZipForNotarization /usr/bin/ditto -c -k --keepParent "$exported_app" "$submission"
+    printf 'Notarize\n'
+    if ! /usr/bin/xcrun notarytool submit "$submission" --keychain-profile "$notary_profile" \
+        --wait --output-format plist > "$response" 2> "$work/logs/Notarize.log"; then
+        fail "Notarization submission failed. Set CETUS_STORE_KEEP_LOGS=1 to keep the diagnostic output locally."
+    fi
+    notary_status=$(/usr/bin/plutil -extract status raw "$response" 2>/dev/null) ||
+        fail "Could not read the notarization status. Set CETUS_STORE_KEEP_LOGS=1 to keep the response locally."
+    [[ "$notary_status" == Accepted ]] ||
+        fail "Apple did not accept the notarization submission. Set CETUS_STORE_KEEP_LOGS=1 to keep the response locally."
+    run Staple /usr/bin/xcrun stapler staple "$exported_app"
+    run VerifyTicket /usr/bin/xcrun stapler validate "$exported_app"
+
     archive_name="Cetus-Markdown-$version-$build.zip"
     run Zip /usr/bin/ditto -c -k --keepParent "$exported_app" "$work/export/$archive_name"
     dist="$root/build/dist/direct"
