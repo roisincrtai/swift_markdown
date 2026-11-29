@@ -5,10 +5,13 @@ umask 077
 
 usage() {
     cat <<'EOF'
-Usage: distribute.sh [--package-only | --validate-only package.pkg]
+Usage: distribute.sh [--method direct|appstore] [--package-only]
+       distribute.sh [--method appstore] --validate-only package.pkg
 
-The default builds, archives, and exports the Mac App Store package.
-When all three API key settings are supplied, it also validates the package.
+With no arguments, the script runs both distribution methods.
+The direct method exports a Developer ID–signed app in a ZIP under build/dist/direct.
+The appstore method exports an installer package under build/dist/app-connect.
+The script validates App Store packages when all three API key settings are supplied.
 
 Environment:
   CETUS_STORE_TEAM_ID           Override the Apple Developer team selected in Xcode
@@ -19,7 +22,7 @@ Environment:
   CETUS_STORE_KEEP_LOGS         Set to 1 to retain private diagnostic logs
 
 Packaging can use an account already signed in to Xcode.
---package-only skips validation.
+--package-only skips validation and selects appstore when --method is omitted.
 Validation requires all three API key settings and an App Store Connect app record.
 EOF
 }
@@ -31,20 +34,43 @@ fail() {
 
 mode=auto
 package=
+method=
+if [[ ${1:-} == --method ]]; then
+    case "${2:-}" in
+        direct|appstore) method=$2; shift 2 ;;
+        *) usage >&2; exit 2 ;;
+    esac
+fi
 case "${1:-}" in
-    "") ;;
+    "") [[ $# == 0 ]] || { usage >&2; exit 2; } ;;
     --help|-h) usage; exit 0 ;;
-    --package-only) [[ $# == 1 ]] || { usage >&2; exit 2; }; mode=package ;;
+    --package-only)
+        [[ $# == 1 ]] || { usage >&2; exit 2; }
+        mode=package
+        method=${method:-appstore}
+        ;;
     --validate-only)
         [[ $# == 2 ]] || { usage >&2; exit 2; }
         mode=validate
+        method=${method:-appstore}
+        [[ "$method" == appstore ]] || fail "Validation requires a Mac App Store package."
         [[ "$2" == *.pkg && -f "$2" ]] || fail "Provide an existing installer package."
         package=$(cd -- "$(dirname -- "$2")" && pwd -P)/$(basename -- "$2")
         ;;
     *) usage >&2; exit 2 ;;
 esac
+method=${method:-both}
 
 root=$(cd -- "$(dirname -- "$0")/../../.." && pwd -P)
+if [[ "$method" == both ]]; then
+    status=0
+    printf 'Direct distribution\n'
+    "$root/src/scripts/macos/distribute.sh" --method direct || status=1
+    printf '\nMac App Store distribution\n'
+    "$root/src/scripts/macos/distribute.sh" --method appstore || status=1
+    exit "$status"
+fi
+
 key_id=${CETUS_STORE_KEY_ID:-}
 issuer=${CETUS_STORE_ISSUER_ID:-}
 key=${CETUS_STORE_KEY_PATH:-}
@@ -71,7 +97,7 @@ if [[ "$mode" != validate ]]; then
         fail "Select your Apple Developer team in Xcode or set CETUS_STORE_TEAM_ID to its team ID."
 fi
 
-work=$(/usr/bin/mktemp -d /tmp/cetus-markdown-store.XXXXXXXX)
+work=$(/usr/bin/mktemp -d /tmp/cetus-markdown-distribute.XXXXXXXX)
 cleanup() {
     if [[ "${CETUS_STORE_KEEP_LOGS:-}" == 1 ]]; then
         printf 'Private diagnostic logs: %s\n' "$work/logs" >&2
@@ -107,7 +133,16 @@ if [[ "$mode" == validate ]]; then
     exit 0
 fi
 
-artifacts="$root/build/artifacts/app-store"
+preset=macos
+artifacts="$root/build/artifacts"
+app_store=false
+export_method=developer-id
+if [[ "$method" == appstore ]]; then
+    preset=macos-app-store
+    artifacts="$artifacts/app-store"
+    app_store=true
+    export_method=app-store-connect
+fi
 project="$artifacts/CetusMarkdown.xcodeproj"
 archive="$work/archive.xcarchive"
 auth=(-allowProvisioningUpdates)
@@ -115,35 +150,53 @@ if [[ -n "$key" ]]; then
     auth+=(-authenticationKeyPath "$key" -authenticationKeyID "$key_id" -authenticationKeyIssuerID "$issuer")
 fi
 
-run Configure cmake -S "$root" --preset macos-app-store -DCMAKE_XCODE_GENERATE_SCHEME=ON \
+run Configure cmake -S "$root" --preset "$preset" -DCMAKE_XCODE_GENERATE_SCHEME=ON \
+    -DCETUS_MARKDOWN_APP_STORE="$app_store" \
     -DCETUS_MARKDOWN_BUILD_NUMBER="${CETUS_MARKDOWN_BUILD_NUMBER:-2}"
 run Archive /usr/bin/xcodebuild -project "$project" -scheme CetusMarkdown -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath "$artifacts/DerivedDataSigning" \
-    -archivePath "$archive" "${auth[@]}" CETUS_STORE_APP_OUTPUT_DIR="$work/Products" \
-    CETUS_STORE_SIGNING=YES DEVELOPMENT_TEAM="$team" archive
+    -archivePath "$archive" "${auth[@]}" CETUS_MARKDOWN_APP_OUTPUT_DIR="$work/Products" \
+    CETUS_MARKDOWN_ARCHIVE_SIGNING=YES DEVELOPMENT_TEAM="$team" archive
 
 app="$archive/Products/Applications/Cetus Markdown.app"
 info="$app/Contents/Info.plist"
-[[ -f "$info" && "$(/usr/bin/plutil -extract CetusMarkdownAppStoreBuild raw "$info")" == true ]] ||
-    fail "The archive did not contain the Mac App Store application."
+[[ -f "$info" && "$(/usr/bin/plutil -extract CetusMarkdownAppStoreBuild raw "$info")" == "$app_store" ]] ||
+    fail "The archive did not contain the application for the selected distribution method."
 run VerifyArchive /usr/bin/codesign --verify --deep --strict "$app"
 
 /usr/bin/plutil -create xml1 "$work/ExportOptions.plist"
-/usr/bin/plutil -insert method -string app-store-connect "$work/ExportOptions.plist"
+/usr/bin/plutil -insert method -string "$export_method" "$work/ExportOptions.plist"
 /usr/bin/plutil -insert destination -string export "$work/ExportOptions.plist"
 /usr/bin/plutil -insert teamID -string "$team" "$work/ExportOptions.plist"
 /usr/bin/plutil -insert signingStyle -string automatic "$work/ExportOptions.plist"
 run Export /usr/bin/xcodebuild -exportArchive -archivePath "$archive" -exportPath "$work/export" \
     -exportOptionsPlist "$work/ExportOptions.plist" "${auth[@]}"
 
+version=$(/usr/bin/plutil -extract CFBundleShortVersionString raw "$info")
+build=$(/usr/bin/plutil -extract CFBundleVersion raw "$info")
+if [[ "$method" == direct ]]; then
+    exported_app="$work/export/Cetus Markdown.app"
+    [[ -d "$exported_app" ]] || fail "Xcode did not export the Developer ID application."
+    run VerifyApp /usr/bin/codesign --verify --deep --strict "$exported_app"
+    signature=$(/usr/bin/codesign --display --verbose=2 "$exported_app" 2>&1) ||
+        fail "Could not inspect the exported code signature."
+    [[ "$signature" == *'Authority=Developer ID Application:'* ]] ||
+        fail "The exported application does not have a Developer ID Application signature."
+    archive_name="Cetus-Markdown-$version-$build.zip"
+    run Zip /usr/bin/ditto -c -k --keepParent "$exported_app" "$work/export/$archive_name"
+    dist="$root/build/dist/direct"
+    mkdir -p "$dist"
+    mv -f -- "$work/export/$archive_name" "$dist/$archive_name"
+    printf 'Direct distribution archive: %s\n' "$dist/$archive_name"
+    exit 0
+fi
+
 shopt -s nullglob
 packages=("$work/export/"*.pkg)
 [[ "${#packages[@]}" == 1 ]] || fail "Xcode did not export exactly one installer package."
 run VerifyPackage /usr/sbin/pkgutil --check-signature "${packages[0]}"
 
-version=$(/usr/bin/plutil -extract CFBundleShortVersionString raw "$info")
-build=$(/usr/bin/plutil -extract CFBundleVersion raw "$info")
-dist="$root/build/dist/app-store"
+dist="$root/build/dist/app-connect"
 mkdir -p "$dist"
 package="$dist/Cetus-Markdown-$version-$build.pkg"
 mv -f -- "${packages[0]}" "$package"
